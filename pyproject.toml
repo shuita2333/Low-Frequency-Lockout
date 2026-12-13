@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "produce-attack-audio"
+version = "0.1.0"
+description = "Research code for low-frequency audio attack generation and analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.23",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+analysis = [
+  "librosa>=0.10",
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+]
+models = [
+  "accelerate>=0.30",
+  "qwen-omni-utils>=0.0.9",
+  "torch>=2.1",
+  "transformers>=4.57.1,<5",
+]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+produce-attack-audio = "produce_attack_audio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["produce_attack_audio*"]
+exclude = ["experiments*", "tests*", "workflows*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "experiments/defenses"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100

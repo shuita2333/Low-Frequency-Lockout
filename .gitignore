@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+._*
+.idea/
+.vscode/
+*~
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Datasets, models, and generated artifacts
+data/
+models/
+checkpoints/
+runs/
+outputs/
+results/
+logs/
+raw/
+smoke/
+work-in-progress-analysis/
+analysis-output*/
+*.wav
+*.mp3
+*.flac
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.log
+*.rar
+
+# Keep license and Markdown files unless a path is excluded below.
+!**/LICENSE*
+!**/*.md
+
+# Local research modules excluded from the public attack/defense release
+/docs/
+/experiments/ablations/
+/experiments/attention/
+/experiments/detection/
+/experiments/duration/
+/experiments/logits/
+/tests/
+/workflows/evaluate_models.py
+/workflows/evaluate_openrouter_benchmarks.py
+/workflows/prepare_mmau_music.py
+/scripts/run_main.sh
+/scripts/run_test_only_transfer.sh
+/experiments/attacks/**/run_main.sh
+/experiments/attacks/aligned_baselines/run_all_evaluations.sh
+/experiments/attacks/prepend_acoustic_attack/batch_eval.py
